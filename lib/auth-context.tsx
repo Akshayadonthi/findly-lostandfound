@@ -205,8 +205,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { error: "Google sign-in popup was closed before completing." };
       }
       if (code === "auth/unauthorized-domain") {
+        const host = typeof window !== "undefined" ? window.location.hostname : "this domain";
         return {
-          error: "Firebase domain error: Please access this app at http://localhost:3000 so Google OAuth can authorize your session."
+          error: `Domain "${host}" is not authorized for Google Sign-In. Add it in Firebase Console → Authentication → Settings → Authorized domains.`
         };
       }
 
